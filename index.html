@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <meta
+      name="description"
+      content="A curious little corner for readers. Find your next favorite at Fable & Fern."
+    />
+    <title>Fable & Fern — Stories for the curious</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23f5f2e9' stroke='%23203d32'/%3E%3Ctext x='14' y='28' font-family='Georgia' font-style='italic' font-size='26' fill='%23203d32'%3Ef%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f2e9;
+        --ink: #203d32;
+        --muted: #788177;
+        --orange: #e87955;
+        --pink: #e9b5a5;
+        --line: rgba(32, 61, 50, 0.15);
+        --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      button, a { color: inherit; font: inherit; }
+      a { text-decoration: none; }
+      button { cursor: pointer; }
+      ::selection { background: #e8b3a1; color: var(--ink); }
+
+      .site-shell {
+        max-width: 1600px;
+        margin: 0 auto;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 87% 19%, rgba(232, 183, 162, .2), transparent 30%),
+          var(--paper);
+      }
+      .topbar {
+        height: 82px;
+        padding: 0 7.1%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        z-index: 3;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .11em;
+        white-space: nowrap;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 31px;
+        height: 31px;
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        font-family: var(--serif);
+        font-size: 20px;
+        font-style: italic;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .nav-links { display: flex; align-items: center; gap: 39px; }
+      .nav-links a {
+        color: #536258;
+        font-size: 12px;
+        transition: color .2s ease;
+      }
+      .nav-links a:hover { color: var(--orange); }
+      .nav-cta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .bag-icon { width: 19px; height: 19px; }
+      .bag-count {
+        display: inline-grid;
+        place-items: center;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #e8b7a2;
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: 640px;
+        padding: 59px 9.5% 68px 12.1%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        position: relative;
+        isolation: isolate;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        padding-bottom: 4px;
+        animation: arrive .8s both;
+      }
+      .eyebrow {
+        margin: 0 0 22px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: "";
+        display: inline-block;
+        width: 25px;
+        height: 1px;
+        background: var(--orange);
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 {
+        max-width: 560px;
+        margin-bottom: 21px;
+        font: 500 clamp(54px, 6vw, 82px)/.99 var(--serif);
+        letter-spacing: -.055em;
+      }
+      h1 em { color: #a56b51; font-weight: 500; }
+      .hero-description {
+        max-width: 370px;
+        margin-bottom: 28px;
+        color: #68746a;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .button-row { display: flex; align-items: center; gap: 21px; }
+      .button-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 18px 14px 21px;
+        border: 0;
+        border-radius: 3px;
+        background: var(--ink);
+        color: #fbf8ef;
+        font-size: 11px;
+        font-weight: 600;
+        transition: background .2s, transform .2s;
+      }
+      .button-primary:hover { background: #315a49; transform: translateY(-2px); }
+      .button-primary span { font-size: 16px; }
+      .text-link {
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(32, 61, 50, .4);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .hero-stage {
+        min-height: 490px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        perspective: 1200px;
+        touch-action: pan-y;
+        outline: none;
+      }
+      .hero-stage:focus-visible { outline: 1px solid rgba(32, 61, 50, .45); outline-offset: -8px; }
+      .sun-disc {
+        position: absolute;
+        width: 342px;
+        height: 342px;
+        left: 50%;
+        top: 50%;
+        border: 1px solid rgba(164, 111, 77, .23);
+        border-radius: 50%;
+        background: linear-gradient(145deg, rgba(237, 208, 184, .6), rgba(235, 197, 177, .24));
+        transform: translate(-48%, -49%) translate3d(var(--scene-x, 0px), var(--scene-y, 0px), 0);
+        transition: transform .35s ease-out;
+      }
+      .sun-disc::before, .sun-disc::after {
+        content: "";
+        position: absolute;
+        inset: 19px;
+        border: 1px solid rgba(164, 111, 77, .16);
+        border-radius: 50%;
+      }
+      .sun-disc::after { inset: -18px; border-style: dashed; opacity: .6; }
+      .book-scene {
+        position: relative;
+        z-index: 1;
+        width: 258px;
+        height: 375px;
+        transform-style: preserve-3d;
+        transform: rotateY(calc(var(--book-rotate-y, -27deg) + var(--pointer-y, 0deg)))
+          rotateX(calc(var(--book-rotate-x, 7deg) + var(--pointer-x, 0deg))) rotateZ(-5deg);
+        animation: book-float 6s ease-in-out infinite;
+        transition: transform .2s cubic-bezier(.2,.8,.2,1);
+        filter: drop-shadow(27px 32px 18px rgba(58, 46, 35, .22));
+      }
+      .hero-stage:active .book-scene { cursor: grabbing; }
+      .book-scene { cursor: grab; }
+      .orbit {
+        transition: transform .35s ease-out;
+      }
+      .rotate-hint {
+        position: absolute;
+        bottom: 8px;
+        z-index: 2;
+        color: #788177;
+        font-size: 8px;
+        letter-spacing: .15em;
+      }
+      .rotate-hint span { padding-left: 6px; color: #a56b51; font-size: 12px; }
+      .book-pages {
+        position: absolute;
+        inset: 7px 0 7px 14px;
+        transform: translateZ(-9px);
+        border-radius: 2px 6px 6px 2px;
+        background: repeating-linear-gradient(90deg, #f8f2df 0 2px, #d6cdb9 2px 3px);
+        box-shadow: inset 0 0 9px rgba(67, 45, 28, .18);
+      }
+      .book-spine {
+        position: absolute;
+        width: 29px;
+        height: 100%;
+        left: -15px;
+        top: 0;
+        transform: rotateY(-90deg) translateZ(14px);
+        transform-origin: right center;
+        background: #7d332e;
+        border-radius: 4px 0 0 4px;
+        box-shadow: inset -4px 0 6px rgba(42, 17, 15, .16);
+      }
+      .cover {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: 2px 6px 6px 2px;
+        background:
+          linear-gradient(127deg, rgba(255,255,255,.13), transparent 42%),
+          linear-gradient(148deg, #bb634c, #8e3d38 75%);
+        color: #f4dfb6;
+        transform: translateZ(2px);
+        box-shadow: inset 4px 0 0 rgba(255,255,255,.12), inset -5px 0 9px rgba(49, 18, 19, .21);
+      }
+      .cover-frame {
+        position: absolute;
+        inset: 13px;
+        border: 1px solid rgba(246, 220, 171, .61);
+      }
+      .cover-frame::before, .cover-frame::after {
+        content: "✳";
+        position: absolute;
+        left: 50%;
+        top: -12px;
+        padding: 0 7px;
+        background: #a64e43;
+        font-size: 16px;
+        transform: translateX(-50%);
+      }
+      .cover-frame::after { content: "✳"; top: auto; bottom: -12px; }
+      .cover-kicker {
+        position: absolute;
+        top: 40px;
+        width: 100%;
+        text-align: center;
+        font-size: 7px;
+        font-weight: 600;
+        letter-spacing: .26em;
+      }
+      .cover-title {
+        position: absolute;
+        top: 104px;
+        width: 100%;
+        padding: 0 24px;
+        text-align: center;
+        font: 500 34px/.99 var(--serif);
+        letter-spacing: -.045em;
+        text-shadow: 0 1px 2px rgba(68, 23, 24, .3);
+      }
+      .cover-title span { display: block; font-style: italic; }
+      .cover-flower {
+        position: absolute;
+        left: 50%;
+        bottom: 76px;
+        width: 87px;
+        height: 87px;
+        border: 1px solid rgba(247, 221, 175, .7);
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+      .cover-flower::before, .cover-flower::after {
+        content: "";
+        position: absolute;
+        inset: 11px 26px;
+        border: 1px solid rgba(247, 221, 175, .72);
+        border-radius: 50%;
+        transform: rotate(45deg);
+      }
+      .cover-flower::after { transform: rotate(-45deg); }
+      .cover-author {
+        position: absolute;
+        bottom: 35px;
+        width: 100%;
+        text-align: center;
+        font-size: 7px;
+        letter-spacing: .21em;
+      }
+      .orbit {
+        position: absolute;
+        width: 470px;
+        height: 155px;
+        left: 50%;
+        top: 55%;
+        border: 1px solid rgba(102, 113, 90, .28);
+        border-radius: 50%;
+        transform: translate(calc(-50% + var(--scene-x, 0px)), calc(-50% + var(--scene-y, 0px))) rotate(-24deg);
+      }
+      .orbit-dot {
+        position: absolute;
+        top: 4px;
+        left: 16%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #6d8061;
+        box-shadow: 0 0 0 5px rgba(109,128,97,.14);
+      }
+      .floating-note {
+        position: absolute;
+        z-index: 2;
+        padding: 11px 14px;
+        background: rgba(250, 247, 237, .9);
+        border: 1px solid rgba(32, 61, 50, .09);
+        box-shadow: 0 12px 30px rgba(62, 53, 38, .08);
+        font-size: 9px;
+        letter-spacing: .06em;
+        animation: note-float 5s ease-in-out infinite;
+      }
+      .floating-note strong { color: #9c624a; font-family: var(--serif); font-size: 14px; font-weight: 500; }
+      .note-top { top: 57px; right: 0; transform: rotate(4deg); }
+      .note-bottom { bottom: 49px; left: 0; transform: rotate(-4deg); animation-delay: -2.5s; }
+      .spark {
+        position: absolute;
+        color: #ba805b;
+        font: 23px var(--serif);
+        animation: twinkle 3s ease-in-out infinite;
+      }
+      .spark-one { top: 70px; left: 13%; }
+      .spark-two { right: 9%; bottom: 83px; font-size: 17px; animation-delay: -1s; }
+
+      .ticker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 29px;
+        min-height: 52px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        color: #657365;
+        font-size: 9px;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+      }
+      .ticker .asterisk { color: var(--orange); font-size: 14px; }
+      .section {
+        padding: 99px 9.5% 103px;
+      }
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 39px;
+      }
+      .section-heading .eyebrow { margin-bottom: 13px; }
+      h2 {
+        margin-bottom: 0;
+        font: 500 clamp(35px, 4vw, 49px)/1.07 var(--serif);
+        letter-spacing: -.04em;
+      }
+      .section-heading > a {
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--ink);
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .book-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .book-card { min-width: 0; }
+      .mini-stage {
+        height: 270px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+        background: #eeeadf;
+        perspective: 900px;
+      }
+      .mini-stage::after {
+        content: "";
+        position: absolute;
+        width: 70%;
+        height: 15px;
+        bottom: 31px;
+        left: 15%;
+        border-radius: 50%;
+        background: rgba(60, 53, 44, .12);
+        filter: blur(9px);
+        transition: transform .3s;
+      }
+      .mini-book {
+        position: relative;
+        z-index: 1;
+        width: 125px;
+        height: 184px;
+        transform: rotateY(-20deg) rotateZ(-4deg);
+        transform-style: preserve-3d;
+        transition: transform .35s cubic-bezier(.2,.8,.2,1);
+        box-shadow: 13px 15px 16px rgba(60, 53, 44, .17);
+      }
+      .book-card:hover .mini-book { transform: rotateY(-9deg) rotateZ(0) translateY(-7px); }
+      .book-card:hover .mini-stage::after { transform: scaleX(.8); }
+      .mini-book::before {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 97%;
+        left: -6px;
+        top: 1.5%;
+        transform: rotateY(-90deg);
+        transform-origin: right;
+        background: #e2d9c4;
+      }
+      .mini-cover {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 14px;
+        text-align: center;
+        color: var(--mini-ink, #f5e9d2);
+        background: var(--mini-bg, #647768);
+        font: 500 19px/1.05 var(--serif);
+        letter-spacing: -.03em;
+        box-shadow: inset 4px 0 rgba(255,255,255,.12);
+      }
+      .mini-cover::before {
+        content: "";
+        position: absolute;
+        width: 93px;
+        height: 93px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        opacity: .55;
+      }
+      .mini-cover small {
+        position: absolute;
+        top: 13px;
+        left: 8px;
+        right: 8px;
+        font: 600 6px var(--sans);
+        letter-spacing: .16em;
+      }
+      .mini-cover span { position: relative; z-index: 1; }
+      .mini-cover em { display: block; font-weight: 500; }
+      .mini-cover i {
+        position: absolute;
+        bottom: 12px;
+        font: 6px var(--sans);
+        letter-spacing: .12em;
+      }
+      .card-info { display: flex; justify-content: space-between; gap: 10px; padding-top: 14px; }
+      .card-info h3 { margin-bottom: 4px; font: 500 17px var(--serif); }
+      .card-info p { margin: 0; color: #7b8176; font-size: 10px; }
+      .heart {
+        align-self: flex-start;
+        padding: 3px;
+        border: 0;
+        background: transparent;
+        color: #8a9187;
+        font-size: 19px;
+        line-height: 1;
+        transition: color .2s, transform .2s;
+      }
+      .heart:hover { transform: scale(1.14); }
+      .heart[aria-pressed="true"] { color: #c76150; }
+
+      .club {
+        min-height: 324px;
+        padding: 65px 10%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 40px;
+        background: #29473a;
+        color: #f6f1e6;
+        position: relative;
+        overflow: hidden;
+      }
+      .club::before, .club::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(238, 222, 190, .12);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .club::before { width: 400px; height: 400px; right: -72px; top: -180px; }
+      .club::after { width: 340px; height: 340px; right: -42px; top: -151px; }
+      .club h2 { max-width: 470px; }
+      .club h2 em { color: #e2ae90; font-weight: 500; }
+      .club-copy { max-width: 390px; color: #c4cdc1; font-size: 12px; line-height: 1.8; }
+      .signup { display: flex; max-width: 380px; margin-top: 23px; border-bottom: 1px solid rgba(246,241,230,.55); }
+      .signup input {
+        min-width: 0;
+        flex: 1;
+        padding: 13px 4px;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: white;
+        font: 11px var(--sans);
+      }
+      .signup input::placeholder { color: #bac6bb; }
+      .signup button { padding: 0 4px 0 12px; border: 0; background: transparent; color: #f2c8a9; font-size: 18px; }
+      .signup-status { min-height: 17px; padding-top: 8px; color: #e8c3a8; font-size: 10px; }
+
+      footer {
+        padding: 27px 7.1%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #68746a;
+        font-size: 9px;
+      }
+      footer .brand { color: var(--ink); font-size: 11px; }
+      .footer-links { display: flex; gap: 22px; }
+      .footer-links a:hover { color: var(--orange); }
+
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes book-float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -12px; }
+      }
+      @keyframes note-float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -7px; }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: .45; transform: scale(.85) rotate(0); }
+        50% { opacity: 1; transform: scale(1.12) rotate(25deg); }
+      }
+      .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+      @media (max-width: 900px) {
+        .hero { padding-left: 7%; padding-right: 7%; }
+        .hero-stage { transform: scale(.9); }
+        .section { padding-left: 7%; padding-right: 7%; }
+        .book-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+        .mini-stage { height: 245px; }
+      }
+      @media (max-width: 650px) {
+        .topbar { height: 68px; padding: 0 6%; }
+        .nav-links { display: none; }
+        .brand { font-size: 12px; }
+        .hero {
+          padding: 58px 8% 32px;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .hero-copy { text-align: center; }
+        .eyebrow { justify-content: center; }
+        h1 { margin-left: auto; margin-right: auto; font-size: clamp(54px, 14vw, 72px); }
+        .hero-description { margin-left: auto; margin-right: auto; font-size: 13px; }
+        .button-row { justify-content: center; }
+        .hero-stage { min-height: 418px; transform: scale(.84); margin: -4px -45px -26px; }
+        .sun-disc { width: 300px; height: 300px; }
+        .orbit { width: 380px; }
+        .note-top { right: 1%; }
+        .note-bottom { left: 2%; }
+        .ticker { min-height: 46px; gap: 11px; font-size: 7px; letter-spacing: .1em; }
+        .section { padding: 72px 6% 76px; }
+        .section-heading { align-items: end; gap: 12px; margin-bottom: 28px; }
+        .section-heading > a { white-space: nowrap; font-size: 9px; }
+        h2 { font-size: 36px; }
+        .book-grid { gap: 26px 12px; }
+        .mini-stage { height: clamp(178px, 54vw, 240px); }
+        .mini-book { transform: scale(.86) rotateY(-20deg) rotateZ(-4deg); }
+        .book-card:hover .mini-book { transform: scale(.86) rotateY(-9deg) rotateZ(0) translateY(-7px); }
+        .card-info h3 { font-size: 15px; }
+        .card-info p { font-size: 9px; }
+        .club { padding: 58px 8%; grid-template-columns: 1fr; gap: 18px; }
+        .club-copy { max-width: 450px; }
+        footer { padding: 24px 6%; flex-wrap: wrap; gap: 18px; }
+        footer > span { width: 100%; order: 2; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .01ms !important;
+        }
+        .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Fable and Fern home">
+          <span class="brand-mark">f</span> FABLE <span style="color:#c77759">&</span> FERN
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#books">The book nook</a>
+          <a href="#club">Our little club</a>
+          <a href="#about">Our story</a>
+        </nav>
+        <a class="nav-cta" href="#books" aria-label="Your book bag, zero books">
+          <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+          </svg>
+          <span class="bag-count" id="bag-count">0</span>
+        </a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">A curious little bookshop</p>
+            <h1 id="hero-title">A little wonder,<br />between the <em>covers.</em></h1>
+            <p class="hero-description">
+              For the dog-ears, the daydreamers, the “just one more chapter” people.
+              Your next favorite story is waiting right here.
+            </p>
+            <div class="button-row">
+              <a class="button-primary" href="#books">Find your next read <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#club">Meet the book club</a>
+            </div>
+          </div>
+          <div class="hero-stage" role="group" tabindex="0" aria-label="Interactive 3D book. Drag to rotate; use the arrow keys to turn it.">
+            <div class="sun-disc"></div>
+            <div class="orbit"><span class="orbit-dot"></span></div>
+            <span class="spark spark-one" aria-hidden="true">✳</span>
+            <span class="spark spark-two" aria-hidden="true">✧</span>
+            <div class="floating-note note-top">A classic for a reason<br /><strong>★★★★★</strong></div>
+            <div class="floating-note note-bottom">A little bit of magic<br /><strong>since 1911</strong></div>
+            <div class="rotate-hint" aria-hidden="true">DRAG TO TURN <span>↔</span></div>
+            <div class="book-scene" aria-hidden="true">
+              <div class="book-pages"></div>
+              <div class="book-spine"></div>
+              <div class="cover">
+                <div class="cover-frame"></div>
+                <div class="cover-kicker">A SECRET IS WAITING</div>
+                <div class="cover-title">The Secret <span>Garden</span></div>
+                <div class="cover-flower"></div>
+                <div class="cover-author">FRANCES HODGSON BURNETT</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="ticker" aria-label="Independent booksellers since 2014">
+          <span>Thoughtfully picked</span><span class="asterisk" aria-hidden="true">✳</span>
+          <span>Lovingly wrapped</span><span class="asterisk" aria-hidden="true">✳</span>
+          <span>Always a happy ending</span>
+        </div>
+
+        <section class="section" id="books" aria-labelledby="books-title">
+          <div class="section-heading reveal">
+            <div>
+              <p class="eyebrow">Handpicked for you</p>
+              <h2 id="books-title">Currently on our<br />bedside tables.</h2>
+            </div>
+            <a href="#club">Browse all stories <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="book-grid">
+            <article class="book-card reveal">
+              <div class="mini-stage">
+                <div class="mini-book">
+                  <div class="mini-cover" style="--mini-bg:#718575">
+                    <small>THE QUIET ART OF</small><span>Paying <em>Attention</em></span><i>JUNE HART</i>
+                  </div>
+                </div>
+              </div>
+              <div class="card-info">
+                <div><h3>The Art of Noticing</h3><p>June Hart · Essays</p></div>
+                <button class="heart" aria-label="Add The Art of Noticing to your bag" aria-pressed="false" data-title="The Art of Noticing">♡</button>
+              </div>
+            </article>
+            <article class="book-card reveal">
+              <div class="mini-stage" style="background:#e8dfd3">
+                <div class="mini-book">
+                  <div class="mini-cover" style="--mini-bg:#d99672;--mini-ink:#fff1dc">
+                    <small>A NOVEL</small><span>Small <em>Worlds</em></span><i>ELLA GREEN</i>
+                  </div>
+                </div>
+              </div>
+              <div class="card-info">
+                <div><h3>Small Worlds</h3><p>Ella Green · Fiction</p></div>
+                <button class="heart" aria-label="Add Small Worlds to your bag" aria-pressed="false" data-title="Small Worlds">♡</button>
+              </div>
+            </article>
+            <article class="book-card reveal">
+              <div class="mini-stage" style="background:#e9e3d8">
+                <div class="mini-book">
+                  <div class="mini-cover" style="--mini-bg:#455f66">
+                    <small>NOTES FROM THE EDGE OF</small><span>The <em>Wild</em></span><i>R. M. WILDER</i>
+                  </div>
+                </div>
+              </div>
+              <div class="card-info">
+                <div><h3>Into the Wild Blue</h3><p>R. M. Wilder · Nature</p></div>
+                <button class="heart" aria-label="Add Into the Wild Blue to your bag" aria-pressed="false" data-title="Into the Wild Blue">♡</button>
+              </div>
+            </article>
+            <article class="book-card reveal">
+              <div class="mini-stage" style="background:#eee5df">
+                <div class="mini-book">
+                  <div class="mini-cover" style="--mini-bg:#ad756f">
+                    <small>POEMS FOR SLOW MORNINGS</small><span>Soft <em>Hours</em></span><i>ADA ROSE</i>
+                  </div>
+                </div>
+              </div>
+              <div class="card-info">
+                <div><h3>Soft Hours</h3><p>Ada Rose · Poetry</p></div>
+                <button class="heart" aria-label="Add Soft Hours to your bag" aria-pressed="false" data-title="Soft Hours">♡</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="club" id="club" aria-labelledby="club-title">
+          <div class="reveal">
+            <p class="eyebrow">A letter from our shelves</p>
+            <h2 id="club-title">Good stories.<br /><em>Good company.</em></h2>
+          </div>
+          <div class="club-copy reveal">
+            A once-a-month note with new favorites, old loves, and the occasional
+            very strong opinion about book endings. No noise. Just good reading.
+            <form class="signup" id="signup">
+              <label for="email" class="visually-hidden">Your email address</label>
+              <input id="email" type="email" placeholder="Your email address" required />
+              <button type="submit" aria-label="Sign up">→</button>
+            </form>
+            <div class="signup-status" id="signup-status" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="about">
+        <a class="brand" href="#"><span class="brand-mark">f</span> FABLE <span style="color:#c77759">&</span> FERN</a>
+        <span>Small shop, big feelings. © 2025 Fable & Fern</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#books">Books</a><a href="#club">Say hello</a><a href="#about">Our story</a>
+        </nav>
+      </footer>
+    </div>
+    <style>
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+    <script>
+      const bagCount = document.querySelector("#bag-count");
+      const bagLink = document.querySelector(".nav-cta");
+      let bagItems = 0;
+
+      document.querySelectorAll(".heart").forEach((button) => {
+        button.addEventListener("click", () => {
+          const added = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(added));
+          button.textContent = added ? "♥" : "♡";
+          button.setAttribute(
+            "aria-label",
+            `${added ? "Remove" : "Add"} ${button.dataset.title} ${added ? "from" : "to"} your bag`
+          );
+          bagItems += added ? 1 : -1;
+          bagCount.textContent = bagItems;
+          bagLink.setAttribute("aria-label", `Your book bag, ${bagItems} ${bagItems === 1 ? "book" : "books"}`);
+        });
+      });
+
+      const signup = document.querySelector("#signup");
+      signup.addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector("#signup-status").textContent = "Lovely. Your first little letter is on its way.";
+        signup.reset();
+      });
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+      const heroStage = document.querySelector(".hero-stage");
+      const heroBook = document.querySelector(".book-scene");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let bookRotateX = 7;
+      let bookRotateY = -27;
+      let isDragging = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      function updateBookRotation() {
+        heroBook.style.setProperty("--book-rotate-x", `${bookRotateX}deg`);
+        heroBook.style.setProperty("--book-rotate-y", `${bookRotateY}deg`);
+      }
+
+      heroStage.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch" || !event.target.closest(".book-scene")) return;
+        isDragging = true;
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+        heroStage.setPointerCapture(event.pointerId);
+      });
+
+      heroStage.addEventListener("pointermove", (event) => {
+        if (reducedMotion.matches || event.pointerType === "touch") return;
+        if (isDragging) {
+          bookRotateY += (event.clientX - lastPointerX) * 0.65;
+          bookRotateX = Math.max(-35, Math.min(35, bookRotateX - (event.clientY - lastPointerY) * 0.45));
+          lastPointerX = event.clientX;
+          lastPointerY = event.clientY;
+          updateBookRotation();
+          return;
+        }
+
+        const bounds = heroStage.getBoundingClientRect();
+        const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const vertical = (event.clientY - bounds.top) / bounds.height - 0.5;
+        heroBook.style.setProperty("--pointer-y", `${horizontal * 13}deg`);
+        heroBook.style.setProperty("--pointer-x", `${vertical * -9}deg`);
+        heroStage.style.setProperty("--scene-x", `${horizontal * 10}px`);
+        heroStage.style.setProperty("--scene-y", `${vertical * 8}px`);
+      });
+
+      function stopBookDrag() {
+        isDragging = false;
+      }
+      heroStage.addEventListener("pointerup", stopBookDrag);
+      heroStage.addEventListener("pointercancel", stopBookDrag);
+      heroStage.addEventListener("pointerleave", () => {
+        if (isDragging) return;
+        heroBook.style.setProperty("--pointer-x", "0deg");
+        heroBook.style.setProperty("--pointer-y", "0deg");
+        heroStage.style.setProperty("--scene-x", "0px");
+        heroStage.style.setProperty("--scene-y", "0px");
+      });
+
+      heroStage.addEventListener("keydown", (event) => {
+        const turn = 12;
+        if (event.key === "ArrowLeft") bookRotateY -= turn;
+        else if (event.key === "ArrowRight") bookRotateY += turn;
+        else if (event.key === "ArrowUp") bookRotateX = Math.max(-35, bookRotateX - turn);
+        else if (event.key === "ArrowDown") bookRotateX = Math.min(35, bookRotateX + turn);
+        else if (event.key === "Home") {
+          bookRotateX = 7;
+          bookRotateY = -27;
+        } else return;
+        event.preventDefault();
+        updateBookRotation();
+      });
+    </script>
+  </body>
+</html>
